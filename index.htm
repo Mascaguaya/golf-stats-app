@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golf Stats App</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f4f7f5}
+header{background:#0f5132;color:white;padding:15px;text-align:center}
+button{padding:10px;margin:5px;border:none;border-radius:8px;background:#0f5132;color:white}
+.card{background:white;margin:10px;padding:10px;border-radius:10px}
+input,select{width:100%;padding:8px;margin:4px 0}
+.hidden{display:none}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h2>Golf Stats App</h2>
+<button onclick="show('entry')">Entry</button>
+<button onclick="show('analysis')">Analysis</button>
+</header>
+
+<div id="entry">
+
+<div class="card">
+<h3>Course Info</h3>
+<input id="course" placeholder="Course">
+<input id="par" placeholder="Par">
+</div>
+
+<div class="card">
+<h3>Hole Entry</h3>
+<input id="hole" placeholder="Hole #">
+<input id="score" placeholder="Score">
+<input id="putts" placeholder="Putts">
+
+<select id="gir">
+<option value="">GIR</option>
+<option value="Y">Yes</option>
+<option value="N">No</option>
+</select>
+
+<button onclick="save()">Save Hole</button>
+</div>
+
+<div class="card">
+<h3>Saved Holes</h3>
+<div id="list"></div>
+</div>
+
+</div>
+
+<div id="analysis" class="hidden">
+
+<div class="card">
+<h3>Game Analysis</h3>
+<p id="summary"></p>
+</div>
+
+</div>
+
+<script>
+let data=[]
+
+function show(page){
+document.getElementById("entry").classList.add("hidden")
+document.getElementById("analysis").classList.add("hidden")
+document.getElementById(page).classList.remove("hidden")
+
+if(page==="analysis"){analyze()}
+}
+
+function save(){
+let hole={
+hole:document.getElementById("hole").value,
+score:Number(document.getElementById("score").value),
+putts:Number(document.getElementById("putts").value),
+gir:document.getElementById("gir").value
+}
+
+data.push(hole)
+render()
+}
+
+function render(){
+let html=""
+data.forEach(h=>{
+html+=`Hole ${h.hole} - Score ${h.score}<br>`
+})
+document.getElementById("list").innerHTML=html
+}
+
+function analyze(){
+let total=0
+let putts=0
+let gir=0
+
+data.forEach(h=>{
+total+=h.score
+putts+=h.putts
+if(h.gir==="Y") gir++
+})
+
+document.getElementById("summary").innerHTML =
+"Total Score: "+total+"<br>"+
+"Total Putts: "+putts+"<br>"+
+"GIR: "+gir
+}
+</script>
+
+</body>
+</html>
